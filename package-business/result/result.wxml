@@ -1,0 +1,28 @@
+<view class="page-shell container result-container">
+  <view class="bg-animation"></view>
+
+  <view class="score-section">
+    <view class="title">你的创业倾向得分为</view>
+    <view class="score-circle">
+      <view class="score-text">{{score}}</view>
+      <view class="score-label">分</view>
+    </view>
+    <view class="tier-section">
+      <text class="tier-label">你的分数所处挡位为：</text>
+      <text class="tier-value">{{tier}}</text>
+    </view>
+  </view>
+
+  <view class="hint-section">
+    <text class="hint-text">想要获取详细报告吗？点击下方按钮！</text>
+  </view>
+
+  <view class="btn-section">
+    <button class="share-btn" hover-class="share-btn-hover" open-type="share">转发给好友</button>
+    <button class="get-report-btn" hover-class="get-report-btn-hover" bindtap="onGetReport">一元获取</button>
+  </view>
+
+  <view class="exit-section">
+    <text class="exit-text" hover-class="exit-text-hover" bindtap="onExitReport">退出报告</text>
+  </view>
+</view>

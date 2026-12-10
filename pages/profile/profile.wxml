@@ -1,0 +1,108 @@
+<!--pages/profile/profile.wxml-->
+<view class="page-shell mine-container">
+
+  <!-- 用户信息卡片 -->
+  <view class="profile-hero">
+    <view class="user-info">
+      <view class="user-avatar"><text>创</text></view>
+      <view class="user-details">
+        <view class="user-name-section">
+          <text class="user-name">{{userInfo.nickName || '未登录用户'}}</text>
+          <text class="user-id">ID: {{userId}}</text>
+        </view>
+        <view
+          wx:if="{{!hasLogin}}"
+          class="login-link"
+          hover-class="login-link-hover"
+          bindtap="goToLogin"
+        >点击登录</view>
+      </view>
+    </view>
+
+    <view class="stats-row">
+      <view class="stat-item">
+        <text class="stat-value">{{completedTests}}</text>
+        <text class="stat-label">完成测评</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{avgScore}}</text>
+        <text class="stat-label">平均得分</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{totalMinutes}}</text>
+        <text class="stat-label">累计分钟</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 会员状态 -->
+  <view class="section-card section-card--flush vip-section">
+    <view class="vip-cell" hover-class="vip-cell-hover" bindtap="goToVip">
+      <view class="vip-icon">★</view>
+      <view class="vip-details">
+        <text class="vip-title">会员状态</text>
+        <text class="vip-subtitle">{{isVip ? '专属报告已解锁' : '解锁完整测评报告'}}</text>
+      </view>
+      <view class="vip-tag {{isVip ? 'vip-tag--primary' : ''}}">
+        {{isVip ? 'VIP会员' : '免费用户'}}
+      </view>
+      <text class="cell-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 测评记录（原有数据，之前未在页面中展示） -->
+  <view class="section-card history-section" wx:if="{{testHistory.length > 0}}">
+    <view class="section-title">测评记录</view>
+    <view
+      class="history-item"
+      wx:for="{{testHistory}}"
+      wx:key="id"
+      data-index="{{index}}"
+      hover-class="history-item-hover"
+      bindtap="viewResult"
+    >
+      <view class="history-icon" style="color: {{item.color}};">{{item.icon}}</view>
+      <view class="history-main">
+        <view class="history-title-row">
+          <text class="history-title">{{item.title}}</text>
+          <text class="history-score {{item.status === 'completed' ? 'done' : ''}}">
+            {{item.status === 'completed' ? item.score + '分' : '未完成 ' + item.progress + '%'}}
+          </text>
+        </view>
+        <text class="history-time">{{item.time}}</text>
+        <view class="history-progress">
+          <view class="history-progress-fill" style="width: {{item.progress}}%;"></view>
+        </view>
+      </view>
+      <text class="cell-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 功能菜单（原生列表，无第三方组件依赖） -->
+  <view class="section-card section-card--flush menu-section">
+    <view class="menu-cell menu-cell--static">
+      <text class="menu-cell-title">功能设置</text>
+    </view>
+    <view class="menu-cell" hover-class="menu-cell-hover" bindtap="goToAbout">
+      <text class="menu-cell-title">关于我们</text>
+      <text class="cell-arrow">›</text>
+    </view>
+    <view class="menu-cell" hover-class="menu-cell-hover" bindtap="goToFeedback">
+      <text class="menu-cell-title">意见反馈</text>
+      <text class="cell-arrow">›</text>
+    </view>
+    <view class="menu-cell" hover-class="menu-cell-hover" bindtap="goToSetting">
+      <text class="menu-cell-title">设置</text>
+      <text class="cell-arrow">›</text>
+    </view>
+    <view wx:if="{{hasLogin}}" class="menu-cell" hover-class="menu-cell-hover" bindtap="logout">
+      <text class="menu-cell-title">退出登录</text>
+      <text class="cell-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 底部版本信息 -->
+  <view class="version-info">
+    <text class="version-text">创业测评 v1.0.0</text>
+  </view>
+</view>

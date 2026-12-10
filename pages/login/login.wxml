@@ -1,0 +1,36 @@
+<!-- 背景图片 -->
+<image class="bg-image" src="/images/background.png" mode="aspectFill" />
+<view class="page-shade"></view>
+
+<view class="login-container">
+  <view class="login-spacer"></view>
+
+  <view class="brand-block">
+    <view class="brand-logo">创</view>
+    <text class="brand-title">创业测评</text>
+    <text class="brand-subtitle">发现你的创业潜能</text>
+  </view>
+
+  <view class="login-form">
+    <view class="form-heading">
+      <text class="form-title">欢迎回来</text>
+      <text class="form-tip">微信一键登录，无需记忆密码</text>
+    </view>
+
+    <button
+      class="wechat-login-btn"
+      hover-class="wechat-login-btn-hover"
+      loading="{{wechatLoading}}"
+      disabled="{{wechatLoading}}"
+      bindtap="handleWechatLogin"
+    >
+      <text>微信一键登录</text>
+    </button>
+
+    <text class="error-message" wx:if="{{error}}">{{error}}</text>
+  </view>
+
+  <view class="login-footer">
+    <text>© 2026 测评平台</text>
+  </view>
+</view>

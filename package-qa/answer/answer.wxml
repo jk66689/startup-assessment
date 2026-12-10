@@ -1,0 +1,73 @@
+<!-- package-qa/answer/answer.wxml -->
+<view class="page-shell container answer-container">
+  <view class="top-nav">
+    <text class="test-title">{{testTitle || '测评答题'}}</text>
+  </view>
+
+  <view class="progress-section">
+    <view class="progress-info">
+      <text class="current-question">第 {{currentIndex + 1}} / {{questions.length}} 题</text>
+      <text class="progress-percent">已答 {{progress.current}} 题</text>
+    </view>
+    <view class="progress-track">
+      <view class="progress-fill" style="width: {{progressPercent}}%;"></view>
+    </view>
+  </view>
+
+  <view class="question-card" wx:if="{{questions.length > 0 && !isSubmitted}}">
+    <view class="question-header">
+      <text class="question-number">问题 {{currentIndex + 1}}</text>
+      <text class="type-tag">{{questions[currentIndex].type === 'multiple' ? '多选' : '单选'}}</text>
+    </view>
+    <text class="question-text">{{questions[currentIndex].question}}</text>
+
+    <view class="options-list">
+      <block wx:for="{{currentOptions}}" wx:key="id">
+        <view
+          class="option-item {{item.selected ? 'selected' : ''}}"
+          hover-class="option-item-hover"
+          bindtap="onSelectAnswer"
+          data-questionid="{{currentQuestionId}}"
+          data-optionid="{{item.id}}"
+          data-type="{{questions[currentIndex].type}}"
+        >
+          <text class="option-label {{item.selected ? 'checked' : ''}}">{{item.letter}}</text>
+          <text class="option-text">{{item.text}}</text>
+          <view class="option-check {{item.selected ? 'checked' : ''}}">
+            <view class="check-icon"></view>
+          </view>
+        </view>
+      </block>
+    </view>
+
+    <view class="navigation-buttons">
+      <button
+        wx:if="{{currentIndex > 0}}"
+        class="nav-btn nav-btn--ghost"
+        hover-class="nav-btn-hover"
+        bindtap="prevQuestion"
+      >上一题</button>
+      <button
+        wx:if="{{currentIndex < questions.length - 1}}"
+        class="nav-btn"
+        hover-class="nav-btn-hover"
+        bindtap="nextQuestion"
+      >下一题</button>
+      <button
+        wx:else
+        class="nav-btn"
+        hover-class="nav-btn-hover"
+        bindtap="onSubmit"
+      >提交测评</button>
+    </view>
+  </view>
+
+  <view class="state-view" wx:if="{{questions.length === 0}}">
+    <view class="state-icon">◌</view>
+    <text class="state-title">暂无题目</text>
+  </view>
+
+  <view class="bottom-tips">
+    <text class="tip-text">答案会自动保存在本机，可随时返回修改</text>
+  </view>
+</view>

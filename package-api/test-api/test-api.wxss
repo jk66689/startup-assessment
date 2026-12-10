@@ -1,0 +1,141 @@
+/* pages/test-api/test-api.wxss */
+.page-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24rpx 0 28rpx;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1F3338;
+}
+
+.subtitle {
+  font-size: 22rpx;
+  color: #8A9099;
+  margin-top: 8rpx;
+}
+
+.error-message {
+  background: #FFF0EE;
+  color: #C0392B;
+  padding: 18rpx 22rpx;
+  border-radius: 14rpx;
+  margin-bottom: 20rpx;
+  font-size: 24rpx;
+}
+
+.loading-tip {
+  text-align: center;
+  font-size: 24rpx;
+  color: #1F883D;
+  margin-bottom: 20rpx;
+}
+
+.button-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 24rpx;
+}
+
+.test-button,
+.clear-button {
+  border-radius: 18rpx;
+  font-size: 28rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  margin-bottom: 16rpx;
+}
+
+.test-button {
+  background: #1F883D;
+  color: #FFFFFF;
+}
+
+.test-button::after,
+.clear-button::after {
+  border: none;
+}
+
+.test-button-hover {
+  opacity: 0.88;
+}
+
+.clear-button {
+  background: #FFFFFF;
+  color: #E6A23C;
+  border: 2rpx solid #E6A23C;
+  margin-bottom: 0;
+}
+
+.clear-button-hover {
+  background: #FFF9EF;
+}
+
+.result-section {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 24rpx 28rpx;
+  box-shadow: 0 8rpx 24rpx rgba(31, 136, 61, 0.06);
+}
+
+.result-item {
+  margin-bottom: 20rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #EEF2EF;
+}
+
+.result-item:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.result-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1F3338;
+  margin-bottom: 12rpx;
+}
+
+.result-content {
+  display: flex;
+  flex-direction: column;
+  font-size: 24rpx;
+  color: #5C6A70;
+  line-height: 1.8;
+}
+
+.test-item,
+.question-item {
+  padding: 16rpx 20rpx;
+  background: #F7FAF8;
+  border-radius: 12rpx;
+  margin-bottom: 12rpx;
+}
+
+.test-title {
+  display: block;
+  font-weight: 600;
+  color: #1F3338;
+  margin-bottom: 4rpx;
+}
+
+.test-desc {
+  color: #8A9099;
+  font-size: 22rpx;
+}
+
+.question-content {
+  color: #3E4C52;
+}
+
+.result-placeholder {
+  text-align: center;
+  color: #A6ADB4;
+  font-size: 24rpx;
+  padding: 40rpx 0;
+}

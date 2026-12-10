@@ -1,0 +1,101 @@
+<!--pages/test/test.wxml-->
+<view class="page-shell container">
+  <!-- 顶部标题 -->
+  <view class="top-nav">
+    <text class="test-title">{{testTitle}}</text>
+  </view>
+
+  <!-- 进度信息 -->
+  <view class="progress-section">
+    <view class="progress-info">
+      <text class="current-question">第 {{currentIndex + 1}} / {{totalQuestions}} 题</text>
+      <text class="progress-percent">已答 {{answeredCount}} 题 · {{progress}}%</text>
+    </view>
+    <view class="progress-track">
+      <view class="progress-fill" style="width: {{progress}}%;"></view>
+    </view>
+  </view>
+
+  <!-- 题目区域 -->
+  <view class="question-section" wx:if="{{!loading && questions.length > 0}}">
+    <view class="question-card">
+      <view class="question-header">
+        <text class="question-number">问题 {{currentIndex + 1}}</text>
+      </view>
+      <text class="question-text">{{questions[currentIndex].content}}</text>
+    </view>
+
+    <view class="options-list">
+      <block wx:for="{{questions[currentIndex].options}}" wx:key="id" wx:for-index="idx">
+        <view
+          class="option-item {{answers[questions[currentIndex].id] === item.id ? 'selected' : ''}}"
+          hover-class="option-item-hover"
+          bindtap="onSelectAnswer"
+          data-questionid="{{questions[currentIndex].id}}"
+          data-optionid="{{item.id}}"
+        >
+          <text class="option-label {{answers[questions[currentIndex].id] === item.id ? 'checked' : ''}}">{{optionLetters[idx]}}</text>
+          <text class="option-text">{{item.content}}</text>
+          <view class="option-check {{answers[questions[currentIndex].id] === item.id ? 'checked' : ''}}">
+            <view class="check-icon"></view>
+          </view>
+        </view>
+      </block>
+    </view>
+
+    <!-- 题号快速导航 -->
+    <view class="quick-nav">
+      <text class="quick-nav-title">答题进度</text>
+      <view class="quick-nav-list">
+        <block wx:for="{{questions}}" wx:key="id" wx:for-index="qidx">
+          <view
+            class="nav-number {{answers[item.id] ? 'answered' : ''}} {{currentIndex === qidx ? 'current' : ''}}"
+            hover-class="nav-number-hover"
+            data-index="{{qidx}}"
+            bindtap="goToQuestion"
+          >{{qidx + 1}}</view>
+        </block>
+      </view>
+    </view>
+
+    <!-- 手动切题 / 提交 -->
+    <view class="navigation-buttons">
+      <button
+        wx:if="{{currentIndex > 0}}"
+        class="nav-btn nav-btn--ghost"
+        hover-class="nav-btn-hover"
+        bindtap="prevQuestion"
+      >上一题</button>
+      <button
+        wx:if="{{currentIndex < totalQuestions - 1}}"
+        class="nav-btn"
+        hover-class="nav-btn-hover"
+        bindtap="nextQuestion"
+      >下一题</button>
+      <button
+        wx:else
+        class="nav-btn nav-btn--submit"
+        hover-class="nav-btn-hover"
+        bindtap="submitAnswers"
+      >提交测评</button>
+    </view>
+  </view>
+
+  <!-- 加载中（原生动画，无第三方组件依赖） -->
+  <view class="state-view" wx:if="{{loading}}">
+    <view class="spinner"></view>
+    <text class="state-title">加载题目中...</text>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="state-view" wx:if="{{!loading && questions.length === 0}}">
+    <view class="state-icon">◌</view>
+    <text class="state-title">暂无题目</text>
+    <button class="retry-btn" hover-class="retry-btn-hover" bindtap="loadQuestions">重新加载</button>
+  </view>
+
+  <!-- 底部提示 -->
+  <view class="bottom-tips">
+    <text class="tip-text">点击选项选择答案，可随时返回修改；完成后点击提交</text>
+  </view>
+</view>

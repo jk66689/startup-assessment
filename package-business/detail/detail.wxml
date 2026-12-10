@@ -1,0 +1,27 @@
+<view class="page-shell container detail-container">
+  <!-- 主页按钮 -->
+  <view class="home-button" hover-class="home-button-hover" bindtap="goToHome">
+    <text class="home-button-text">主页</text>
+  </view>
+
+  <view class="card">
+    <view class="score-wrapper">
+      <view class="score-caption">创业倾向得分</view>
+      <view class="score-display">
+        <view class="score-value">{{score}}</view>
+        <view class="score-unit">分</view>
+      </view>
+    </view>
+
+    <view class="divider"></view>
+
+    <view class="evaluation-section">
+      <view class="section-title">详细评价</view>
+      <view class="evaluation-content">
+        <block wx:for="{{evaluationArray}}" wx:key="*this">
+          <text class="evaluation-paragraph">{{item}}</text>
+        </block>
+      </view>
+    </view>
+  </view>
+</view>

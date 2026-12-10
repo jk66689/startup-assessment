@@ -1,0 +1,24 @@
+# 依赖与构建产物
+node_modules/
+miniprogram_npm/
+questionnaire-server/node_modules/
+server/node_modules/
+
+# IDE / 编辑器
+.idea/
+.vscode/
+*.swp
+
+# 微信开发者工具本地私有配置（含个人路径与调试设置）
+project.private.config.json
+
+# 系统与日志
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+
+# 备份与临时文件
+*.orig
+*.bak
+.tmp/

@@ -1,0 +1,84 @@
+<!--pages/test-api/test-api.wxml-->
+<view class="page-shell container">
+  <view class="page-heading">
+    <text class="title">API 测试页面</text>
+    <text class="subtitle">用于验证测评列表、题目、提交、结果与登录接口</text>
+  </view>
+
+  <view wx:if="{{error}}" class="error-message">{{error}}</view>
+  <view wx:if="{{loading}}" class="loading-tip">请求中...</view>
+
+  <!-- 测试按钮 -->
+  <view class="button-group">
+    <button bindtap="testGetTestList" loading="{{loading}}" class="test-button" hover-class="test-button-hover">
+      测试获取测评列表
+    </button>
+    <button bindtap="testGetQuestions" loading="{{loading}}" class="test-button" hover-class="test-button-hover">
+      测试获取测评题目
+    </button>
+    <button bindtap="testSubmitAnswers" loading="{{loading}}" class="test-button" hover-class="test-button-hover">
+      测试提交测评答案
+    </button>
+    <button bindtap="testGetTestResult" loading="{{loading}}" class="test-button" hover-class="test-button-hover">
+      测试获取测评结果
+    </button>
+    <button bindtap="testLogin" loading="{{loading}}" class="test-button" hover-class="test-button-hover">
+      测试用户登录
+    </button>
+    <button bindtap="clearResults" class="clear-button" hover-class="clear-button-hover">清除测试结果</button>
+  </view>
+
+  <!-- 测试结果 -->
+  <view class="result-section">
+    <view wx:if="{{testList.length > 0}}" class="result-item">
+      <text class="result-title">测评列表：</text>
+      <view class="result-content">
+        <view wx:for="{{testList}}" wx:key="id" class="test-item">
+          <text class="test-title">{{item.title}}</text>
+          <text class="test-desc">{{item.description}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{questions.length > 0}}" class="result-item">
+      <text class="result-title">测评题目：</text>
+      <view class="result-content">
+        <view wx:for="{{questions}}" wx:key="id" class="question-item">
+          <text class="question-content">{{item.content}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{submitResult}}" class="result-item">
+      <text class="result-title">提交结果：</text>
+      <view class="result-content">
+        <text>测试ID：{{submitResult.testId}}</text>
+        <text>得分：{{submitResult.score}}</text>
+        <text>测试标题：{{submitResult.testTitle}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{testResult}}" class="result-item">
+      <text class="result-title">测评结果：</text>
+      <view class="result-content">
+        <text>测试标题：{{testResult.testInfo.title}}</text>
+        <text>得分：{{testResult.basicResult.score}}</text>
+        <text>结论：{{testResult.basicResult.conclusion}}</text>
+        <text>建议：{{testResult.basicResult.recommendation}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{loginResult}}" class="result-item">
+      <text class="result-title">登录结果：</text>
+      <view class="result-content">
+        <text>用户ID：{{loginResult.userId}}</text>
+        <text>状态：{{loginResult.status}}</text>
+        <text>Token：{{loginResult.token}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{!testList.length && !questions.length && !submitResult && !testResult && !loginResult}}" class="result-placeholder">
+      点击上方按钮开始测试接口
+    </view>
+  </view>
+</view>

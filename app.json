@@ -1,0 +1,38 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/index/index",
+    "pages/profile/profile",
+    "package-business/test/test",
+    "package-business/result/result",
+    "package-business/detail/detail",
+    "package-qa/answer/answer",
+    "package-qa/question/question",
+    "package-api/test-api/test-api"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#1F883D",
+    "navigationBarTitleText": "创业测评",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F5F7FA",
+    "enablePullDownRefresh": true
+  },
+  "tabBar": {
+    "color": "#8A9099",
+    "selectedColor": "#1F883D",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
+      }
+    ]
+  },
+  "lazyCodeLoading": "requiredComponents"
+}

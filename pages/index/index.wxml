@@ -1,0 +1,112 @@
+<!-- 顶部背景图片 -->
+<image class="top-bg-image" src="/images/backgrounds.png" mode="aspectFill" />
+
+<!-- 顶部搜索与分类（复用已有分类/搜索逻辑） -->
+<view class="top-toolbar">
+  <view class="toolbar-heading">
+    <text class="toolbar-title">创业测评</text>
+    <text class="toolbar-subtitle">选择适合你的测评，开启自我探索</text>
+  </view>
+
+  <view class="search-box">
+    <text class="search-icon">⌕</text>
+    <input
+      class="search-input"
+      type="text"
+      confirm-type="search"
+      placeholder="搜索测评名称"
+      placeholder-class="search-placeholder"
+      value="{{searchKeyword}}"
+      bindinput="onSearchInput"
+      bindconfirm="onSearchConfirm"
+    />
+    <text wx:if="{{searchKeyword}}" class="search-clear" bindtap="clearSearch">×</text>
+  </view>
+
+  <view class="category-row">
+    <block wx:for="{{categories}}" wx:key="id">
+      <view
+        class="category-pill {{currentCategory === item.id ? 'active' : ''}}"
+        hover-class="category-pill-hover"
+        data-category="{{item.id}}"
+        bindtap="onCategoryTap"
+      >{{item.name}}</view>
+    </block>
+  </view>
+</view>
+
+<!--pages/index/index.wxml-->
+<view class="home-container">
+  <!-- 左侧抽屉菜单 -->
+  <view class="drawer-container">
+    <view
+      class="drawer-btn {{isDrawerOpen ? 'open' : ''}}"
+      hover-class="drawer-btn-hover"
+      bindtap="toggleDrawer"
+    >
+      <text class="drawer-btn-text">创业测评</text>
+      <text class="drawer-arrow">{{isDrawerOpen ? '▲' : '▼'}}</text>
+    </view>
+
+    <view class="drawer-menu {{isDrawerOpen ? 'show' : ''}}">
+      <block wx:for="{{questionnaires}}" wx:key="id">
+        <view
+          class="drawer-item {{selectedQuestionnaire === item.id ? 'active' : ''}}"
+          hover-class="drawer-item-hover"
+          data-id="{{item.id}}"
+          bindtap="onMenuTap"
+        >
+          <text class="drawer-item-text">{{item.title}}</text>
+        </view>
+      </block>
+      <view wx:if="{{!loading && questionnaires.length === 0}}" class="drawer-empty">暂无测评</view>
+    </view>
+  </view>
+
+  <!-- 右侧详情区 -->
+  <view class="right-content">
+    <!-- 详情内容：默认展示已选中的测评，不再依赖抽屉是否展开 -->
+    <view class="questionnaire-detail" wx:if="{{selectedQuestionnaireData}}">
+      <view class="detail-badge">{{selectedQuestionnaireData.type === 'project' ? '项目测评' : '创业者测评'}}</view>
+      <view class="questionnaire-title">{{selectedQuestionnaireData.title}}</view>
+
+      <view class="info-bar">
+        <view class="info-tag">⏱ 预计 {{selectedQuestionnaireData.estimatedTime}} 分钟</view>
+        <view class="info-tag">✎ {{selectedQuestionnaireData.questionCount}} 道题</view>
+        <view class="info-tag">◎ {{selectedQuestionnaireData.dimension}}</view>
+      </view>
+
+      <view class="questionnaire-intro">
+        {{selectedQuestionnaireData.description || '本测评旨在帮助您了解自己的创业潜力和能力水平，为您的创业之路提供参考。'}}
+      </view>
+
+      <view class="core-value">
+        <view class="core-value-title">测评核心价值</view>
+        <view class="core-value-list">
+          <view class="core-value-item"><text class="value-dot">✓</text>帮助您了解自己的创业潜力</view>
+          <view class="core-value-item"><text class="value-dot">✓</text>识别个人优势与不足</view>
+          <view class="core-value-item"><text class="value-dot">✓</text>提供专业的创业建议</view>
+          <view class="core-value-item"><text class="value-dot">✓</text>为创业决策提供参考</view>
+        </view>
+      </view>
+
+      <view class="start-btn-container">
+        <button class="start-btn" hover-class="start-btn-hover" bindtap="onStartTest">开始测评</button>
+      </view>
+    </view>
+
+    <!-- 加载中（原生动画，无第三方组件依赖） -->
+    <view class="state-view" wx:elif="{{loading}}">
+      <view class="spinner"></view>
+      <text class="state-desc">加载中...</text>
+    </view>
+
+    <!-- 空状态 / 失败状态 -->
+    <view class="state-view" wx:else>
+      <view class="state-icon">◌</view>
+      <text class="state-title">暂时没有找到测评</text>
+      <text class="state-desc">换个关键词，或检查网络后重试</text>
+      <button class="retry-btn" hover-class="retry-btn-hover" bindtap="onRetry">重新加载</button>
+    </view>
+  </view>
+</view>

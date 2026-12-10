@@ -1,0 +1,159 @@
+/* package-business/result/result.wxss */
+.result-container {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx 28rpx;
+  box-sizing: border-box;
+}
+
+.bg-animation {
+  position: absolute;
+  top: -160rpx;
+  right: -160rpx;
+  width: 480rpx;
+  height: 480rpx;
+  border-radius: 50%;
+  background: rgba(31, 136, 61, 0.06);
+  z-index: 0;
+}
+
+.score-section {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+  background: #FFFFFF;
+  padding: 56rpx 32rpx 44rpx;
+  border-radius: 28rpx;
+  box-shadow: 0 14rpx 40rpx rgba(31, 136, 61, 0.1);
+  border: 1rpx solid rgba(31, 136, 61, 0.06);
+  margin-bottom: 48rpx;
+}
+
+.title {
+  font-size: 36rpx;
+  color: #1F3338;
+  font-weight: 600;
+  margin-bottom: 48rpx;
+}
+
+.score-circle {
+  width: 280rpx;
+  height: 280rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #F3FAF5 0%, #E6F4EA 100%);
+  border: 4rpx solid rgba(31, 136, 61, 0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  box-shadow: 0 10rpx 30rpx rgba(31, 136, 61, 0.1);
+}
+
+.score-text {
+  font-size: 84rpx;
+  color: #1F883D;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.score-label {
+  font-size: 26rpx;
+  color: #5C6A70;
+  margin-top: 12rpx;
+}
+
+.tier-section {
+  margin-top: 40rpx;
+  padding-top: 30rpx;
+  border-top: 1rpx solid #EDF1EE;
+}
+
+.tier-label {
+  font-size: 26rpx;
+  color: #8A9099;
+  margin-right: 10rpx;
+}
+
+.tier-value {
+  font-size: 34rpx;
+  color: #1F883D;
+  font-weight: 700;
+}
+
+.hint-section {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  margin-bottom: 28rpx;
+}
+
+.hint-text {
+  font-size: 26rpx;
+  color: #5C6A70;
+}
+
+.btn-section {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+}
+
+.share-btn,
+.get-report-btn {
+  flex: 1;
+  height: 88rpx;
+  line-height: 88rpx;
+  border-radius: 44rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  border: none;
+  margin: 0 10rpx;
+}
+
+.share-btn {
+  background: #FFFFFF;
+  color: #1F883D;
+  border: 2rpx solid #1F883D;
+}
+
+.get-report-btn {
+  background: linear-gradient(135deg, #FF6B5A 0%, #FF4D4F 100%);
+  color: #FFFFFF;
+  box-shadow: 0 8rpx 20rpx rgba(255, 77, 79, 0.22);
+}
+
+.share-btn::after,
+.get-report-btn::after {
+  border: none;
+}
+
+.share-btn-hover,
+.get-report-btn-hover {
+  opacity: 0.88;
+}
+
+.exit-section {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  margin-top: 40rpx;
+}
+
+.exit-text {
+  font-size: 24rpx;
+  color: #8A9099;
+}
+
+.exit-text-hover {
+  color: #1F883D;
+}

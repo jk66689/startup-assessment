@@ -1,0 +1,82 @@
+<!-- pages/question/question.wxml -->
+<view class="page-shell container page-container">
+  <view class="page-heading">
+    <text class="page-title">测评列表</text>
+    <text class="page-subtitle">当前等级：{{userLevel}} · 选择适合你的测评</text>
+  </view>
+
+  <!-- 筛选区域 -->
+  <view class="filter-section">
+    <view class="filter-group">
+      <text class="filter-label">分类筛选</text>
+      <view class="filter-tags">
+        <block wx:for="{{categories}}" wx:key="*this">
+          <text
+            class="filter-tag {{filters.category === item || (!filters.category && item === '全部') ? 'active' : ''}}"
+            data-category="{{item}}"
+            bindtap="onCategoryChange"
+          >{{item}}</text>
+        </block>
+      </view>
+    </view>
+
+    <view class="filter-group">
+      <text class="filter-label">等级筛选</text>
+      <view class="filter-tags">
+        <block wx:for="{{levels}}" wx:key="*this">
+          <text
+            class="filter-tag {{filters.level === item ? 'active' : ''}}"
+            data-level="{{item}}"
+            bindtap="onLevelChange"
+          >{{item}}</text>
+        </block>
+      </view>
+    </view>
+  </view>
+
+  <!-- 问卷列表 -->
+  <view class="test-list">
+    <block wx:for="{{testList}}" wx:key="id">
+      <view
+        class="test-card"
+        hover-class="test-card-hover"
+        data-test="{{item}}"
+        bindtap="onTestClick"
+      >
+        <view class="level-tag level-{{item.levelKey}}">
+          {{item.level}}
+          <text wx:if="{{item.status === 'hidden'}}" class="hidden-mark">(隐藏)</text>
+        </view>
+
+        <view class="card-content">
+          <view class="card-header">
+            <text class="test-title">{{item.title}}</text>
+            <text class="free-tag" wx:if="{{item.isFree && item.freeCount > 0}}">
+              免费(剩{{item.freeCount}}次)
+            </text>
+            <text class="price-tag" wx:else>{{item.price}}积分</text>
+          </view>
+
+          <view class="card-info">
+            <text class="info-item">题数: {{item.questionCount}}</text>
+            <text class="info-item">精度: {{item.accuracy}}</text>
+            <text class="info-item">{{item.category}}</text>
+          </view>
+
+          <view class="card-footer" wx:if="{{item.status === 'locked'}}">
+            <text class="locked-tip">等级不足，无法访问</text>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 无数据提示 -->
+  <view class="empty-state" wx:if="{{noData}}">
+    <view class="empty-icon">◌</view>
+    <text class="empty-text">暂无匹配问卷，换个筛选条件试试</text>
+    <button class="reset-btn" hover-class="reset-btn-hover" bindtap="resetFilters">重置筛选</button>
+  </view>
+
+  <view class="loading" wx:if="{{loading}}">加载中...</view>
+</view>
